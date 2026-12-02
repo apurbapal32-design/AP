@@ -702,7 +702,10 @@ export async function createAppServer(options: CreateAppServerOptions = {}) {
   if (enableViteDev) {
     const { createServer: createViteServer } = await import('vite');
     viteServer = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(viteServer.middlewares);
