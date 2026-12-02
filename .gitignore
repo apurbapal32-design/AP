@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+*.tmp
+.env*
+!.env.example
+.netlify/
+netlify-public/
+.cache/
+android/.gradle/
+android/app/build/
+android/local.properties
+
